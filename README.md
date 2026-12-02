@@ -20,6 +20,8 @@ plugins you want.
 Each plugin lives in its own repository and keeps its own license and documentation. This
 repository holds only the list.
 
+After the install, the video skill is `/explainer-video:make`.
+
 From a shell, the same steps are:
 
 ```bash
@@ -33,13 +35,33 @@ claude plugin install explainer-video@blencorp
 claude plugin marketplace update blencorp
 ```
 
+## Each entry is pinned to a commit
+
+An entry names the exact commit (`sha`) of its plugin. A change in a plugin's repository reaches
+you only after someone changes the `sha` here, in a reviewed pull request. This matters because a
+plugin can run code on your machine:
+
+| Plugin | What it runs by itself |
+| --- | --- |
+| `lisa` | a hook at session start (one terminal reset) |
+| `dr-ralph` | a script each time a session stops (`hooks/stop-hook.sh`) |
+| `explainer-video` | nothing: one skill, no hooks |
+
+To release a new version of a plugin: raise `version` in its `plugin.json`, then change its `sha`
+in [`marketplace.json`](.claude-plugin/marketplace.json) to the new commit and open a pull request.
+
 ## Add a plugin to the list
 
 1. The plugin repository needs `.claude-plugin/plugin.json` at its root, with a `name`.
 2. Add an entry to [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json): the same
-   `name`, a `source` that points to the repository, and a one-line `description`.
+   `name`, a `source` with the repository and the commit `sha`, and a one-line `description`.
+   Read what the plugin runs first: its `hooks/`, its scripts, and any MCP server.
 3. Run `claude plugin validate .claude-plugin/marketplace.json`.
 4. Add a row to the table above.
+
+## Security
+
+Report a problem in private: see [SECURITY.md](SECURITY.md).
 
 ## License
 

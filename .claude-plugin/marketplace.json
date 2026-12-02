@@ -9,19 +9,31 @@
   "plugins": [
     {
       "name": "lisa",
-      "source": { "source": "github", "repo": "blencorp/lisa" },
+      "source": {
+        "source": "github",
+        "repo": "blencorp/lisa",
+        "sha": "ea4bb125620dadc29de44624c0c6e6f62c4ff972"
+      },
       "description": "Interactive specification interview workflow: in-depth feature interviews that produce a complete specification before the build.",
       "homepage": "https://github.com/blencorp/lisa"
     },
     {
       "name": "dr-ralph",
-      "source": { "source": "github", "repo": "blencorp/dr-ralph" },
+      "source": {
+        "source": "github",
+        "repo": "blencorp/dr-ralph",
+        "sha": "0d096713403f7be82c5a9baa028fad82f67fc354"
+      },
       "description": "AI-assisted medical diagnostics with symptom analysis and research-backed treatment plans.",
       "homepage": "https://github.com/blencorp/dr-ralph"
     },
     {
       "name": "explainer-video",
-      "source": { "source": "github", "repo": "blen-labs/explainer-video" },
+      "source": {
+        "source": "github",
+        "repo": "blen-labs/explainer-video",
+        "sha": "32b0ab5b35a2532c17a9688bab2842c5d1d5a71c"
+      },
       "description": "Make a narrated explainer video with motion graphics from a script: an HTML page timed against a local text-to-speech voice, rendered to MP4 with captions.",
       "homepage": "https://github.com/blen-labs/explainer-video",
       "license": "MIT"
