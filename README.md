@@ -47,8 +47,13 @@ plugin can run code on your machine:
 | `dr-ralph` | a script each time a session stops (`hooks/stop-hook.sh`) |
 | `explainer-video` | nothing: one skill, no hooks |
 
-To release a new version of a plugin: raise `version` in its `plugin.json`, then change its `sha`
-in [`marketplace.json`](.claude-plugin/marketplace.json) to the new commit and open a pull request.
+To release a new version of a plugin, publish a GitHub release in its repository (explainer-video
+does this when its release pull request merges). Once a day, a workflow here
+([`update-pins.yml`](.github/workflows/update-pins.yml)) finds each release that is newer than the
+pin and opens a pull request that moves the `sha` to the release's commit. Run it by hand from the
+Actions tab to skip the wait. Nothing merges by itself: the reviewer reads what the new version runs
+and updates the table above. A plugin without GitHub releases keeps a pin that someone changes by
+hand, in a pull request.
 
 ## Add a plugin to the list
 
