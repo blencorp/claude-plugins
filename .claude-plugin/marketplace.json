@@ -32,7 +32,7 @@
       "source": {
         "source": "github",
         "repo": "blen-labs/explainer-video",
-        "sha": "9f2dde3e311c013de897a0ae70885ad175709ec2"
+        "sha": "21c97cf91cf83ac0f11caf232762fe7d40c6be14"
       },
       "description": "Make a narrated explainer video with motion graphics from a script: an HTML page timed against a local text-to-speech voice, rendered to MP4 with captions.",
       "homepage": "https://github.com/blen-labs/explainer-video",
